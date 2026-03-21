@@ -12,6 +12,7 @@ const navItems = [
   { label: "Stack", href: "#stack" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "#contact" },
+  { label: "Studio", href: "/system-design" },
 ]
 
 export function Navbar() {
@@ -33,12 +34,12 @@ export function Navbar() {
       }`}
     >
       <nav className="flex items-center justify-between px-6 md:px-12 lg:px-24 h-16">
-        <a
-          href="#"
+        <Link
+          href="/"
           className="font-mono text-sm font-semibold text-foreground tracking-tight hover:opacity-60 transition-opacity"
         >
           AS.
-        </a>
+        </Link>
 
         <ul className="hidden md:flex items-center gap-8">
           {navItems.map((item) => {
