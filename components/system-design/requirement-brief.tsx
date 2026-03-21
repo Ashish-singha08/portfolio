@@ -186,7 +186,7 @@ export function RequirementsBrief({ problem, onStart, onBack }: RequirementsBrie
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="pt-4 flex items-center justify-between"
+          className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
         >
           <p className="font-serif text-xs text-muted-foreground/50 italic">
             Ready? Make your architecture decisions.

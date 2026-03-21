@@ -116,8 +116,8 @@ function TradeoffRadar({ scores }: { scores: Scores }) {
         <p className="font-mono text-[9px] text-muted-foreground/40 tracking-widest">TRADE-OFF PROFILE</p>
         <p className="font-mono text-[8px] text-muted-foreground/25">updates as you design</p>
       </div>
-      <div className="flex gap-4 items-center">
-        <div style={{ height: 180, flex: "0 0 200px" }}>
+      <div className="flex flex-col sm:flex-row gap-4 items-center">
+        <div className="w-full sm:w-[180px] sm:shrink-0" style={{ height: 160 }}>
           <ResponsiveContainer width="100%" height="100%">
             <RadarChart data={data} cx="50%" cy="50%" outerRadius="72%">
               <PolarGrid stroke="rgba(255,255,255,0.05)" />
@@ -192,7 +192,7 @@ function BlueprintDiagram({ nodes, connections, emptyLabel }: {
   }
 
   return (
-    <div className="relative border border-border bg-card/20 overflow-hidden" style={{ height: CANVAS_H }}>
+    <div className="relative border border-border bg-card/20 overflow-hidden h-[240px] sm:h-[300px] md:h-[400px]">
       <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.03]">
         <defs>
           <pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse">
@@ -260,7 +260,7 @@ function BlueprintDiagram({ nodes, connections, emptyLabel }: {
               >
                 <span className={`text-sm ${colors.icon} leading-none mb-0.5`}>{icon}</span>
                 <span className="font-mono text-[8px] text-foreground/70 text-center px-1 leading-tight">{node.label}</span>
-                {node.sublabel && <span className="font-mono text-[6px] text-muted-foreground/40 text-center px-1">{node.sublabel}</span>}
+                {node.sublabel && <span className="font-mono text-[7px] text-muted-foreground/40 text-center px-1">{node.sublabel}</span>}
               </motion.div>
             )
           })}
@@ -368,7 +368,7 @@ function ComponentPalette({ picked, onChange }: { picked: Set<NodeId>; onChange:
                 <a href={`/insights/systems/${item.articleSlug}`} target="_blank" rel="noopener noreferrer"
                   className="shrink-0 text-muted-foreground/20 hover:text-amber-500/60 transition-colors ml-1"
                   title={`Read: What is ${item.label}?`}>
-                  <BookOpen className="h-3 w-3" />
+                  <BookOpen className="h-4 w-4" />
                 </a>
               )}
             </div>

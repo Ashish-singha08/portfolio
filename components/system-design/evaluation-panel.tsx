@@ -214,18 +214,18 @@ export function EvaluationPanel({ problem, constraints, report, apiKey, onApiKey
 
       {/* Score header */}
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
-        <div className="flex items-start justify-between gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row items-start sm:justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-3 mb-2">
               <span className="text-xl">{problem.icon}</span>
               <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground/50">{problem.title}</span>
             </div>
-            <div className="flex items-baseline gap-3">
+            <div className="flex items-baseline gap-3 flex-wrap">
               <span className="font-display text-4xl font-bold text-foreground">{report.grade}</span>
               <span className={`font-mono text-sm tracking-wide ${gradeColor}`}>{report.gradeMessage}</span>
             </div>
           </div>
-          <div className="flex gap-4 text-right shrink-0">
+          <div className="flex gap-4 sm:text-right shrink-0">
             <div>
               <p className="font-display text-xl font-bold text-emerald-400">{report.totalCorrect}</p>
               <p className="font-mono text-[8px] text-muted-foreground/40 tracking-widest">CORRECT</p>
@@ -265,7 +265,7 @@ export function EvaluationPanel({ problem, constraints, report, apiKey, onApiKey
               <div className="flex items-start gap-3 mb-2">
                 <Icon className={`h-4 w-4 ${style.color} shrink-0 mt-0.5`} />
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 mb-1">
                     <span className="font-mono text-[10px] text-foreground/70 uppercase tracking-wide">{score.label}</span>
                     <div className="flex items-center gap-2 shrink-0">
                       <span className="font-mono text-[9px] text-muted-foreground/50">{score.userChoice}</span>
@@ -411,13 +411,13 @@ export function EvaluationPanel({ problem, constraints, report, apiKey, onApiKey
 
       {/* Actions */}
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
-        className="flex items-center justify-between pt-6 border-t border-border">
+        className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-border">
         <button onClick={onRevise}
           className="flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors">
           <RotateCcw className="h-3 w-3" /> Revise design
         </button>
         <motion.button onClick={onReveal} whileHover={{ x: 2 }} whileTap={{ scale: 0.97 }}
-          className="flex items-center gap-2 font-mono text-[10px] tracking-[0.15em] uppercase bg-amber-500 text-black px-5 py-2.5 hover:bg-amber-400 transition-colors">
+          className="flex items-center gap-2 font-mono text-[10px] tracking-[0.15em] uppercase bg-amber-500 text-black px-5 py-2.5 hover:bg-amber-400 transition-colors shrink-0">
           See real-world solution <ArrowRight className="h-3.5 w-3.5" />
         </motion.button>
       </motion.div>
