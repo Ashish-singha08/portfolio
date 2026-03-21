@@ -103,8 +103,7 @@ export function BlueprintDiagram({ nodes, connections }: BlueprintDiagramProps) 
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-hidden border border-border bg-card/30"
-      style={{ height: 380 }}
+      className="relative w-full overflow-hidden border border-border bg-card/30 h-[220px] sm:h-[300px] md:h-[380px]"
     >
       {/* Blueprint grid background */}
       <svg

@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ArrowRight, RotateCcw } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import type { Problem, Constraints } from "./engine/types"
 
 interface RealWorldRevealProps {
@@ -98,10 +98,10 @@ export function RealWorldReveal({ problem, userConstraints, onTryAnother }: Real
 
         <div className="border border-border overflow-hidden">
           {/* Table header */}
-          <div className="grid grid-cols-3 px-4 py-2 border-b border-border bg-muted/20">
-            <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground/50">Decision</span>
-            <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground/50">Your choice</span>
-            <span className="font-mono text-[9px] uppercase tracking-widest text-amber-500/50">Real world</span>
+          <div className="grid grid-cols-3 px-2 sm:px-4 py-2 border-b border-border bg-muted/20">
+            <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-widest text-muted-foreground/50">Decision</span>
+            <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-widest text-muted-foreground/50">Yours</span>
+            <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-widest text-amber-500/50">Real world</span>
           </div>
           {comparisons.map((comp, i) => (
             <motion.div
@@ -109,14 +109,14 @@ export function RealWorldReveal({ problem, userConstraints, onTryAnother }: Real
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.25 + i * 0.06 }}
-              className={`grid grid-cols-3 px-4 py-3 border-b border-border/50 last:border-0 ${comp.match ? "bg-emerald-400/03" : ""}`}
+              className={`grid grid-cols-3 px-2 sm:px-4 py-2 sm:py-3 border-b border-border/50 last:border-0 ${comp.match ? "bg-emerald-400/03" : ""}`}
             >
-              <span className="font-mono text-[10px] text-muted-foreground/60">{comp.label}</span>
-              <span className={`font-mono text-[10px] ${comp.match ? "text-emerald-400/70" : "text-muted-foreground/50"}`}>
+              <span className="font-mono text-[9px] sm:text-[10px] text-muted-foreground/60">{comp.label}</span>
+              <span className={`font-mono text-[9px] sm:text-[10px] ${comp.match ? "text-emerald-400/70" : "text-muted-foreground/50"}`}>
                 {comp.user}
                 {comp.match && <span className="ml-1 text-emerald-400/50">✓</span>}
               </span>
-              <span className="font-mono text-[10px] text-amber-500/70">{comp.real}</span>
+              <span className="font-mono text-[9px] sm:text-[10px] text-amber-500/70">{comp.real}</span>
             </motion.div>
           ))}
         </div>
@@ -150,12 +150,12 @@ export function RealWorldReveal({ problem, userConstraints, onTryAnother }: Real
 
       {/* Actions */}
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
-        className="flex items-center justify-between pt-6 border-t border-border">
+        className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-border">
         <p className="font-mono text-[9px] text-muted-foreground/30">
           {matchCount === 6 ? "Perfect match. Try a harder problem." : "Each problem teaches something different."}
         </p>
         <motion.button onClick={onTryAnother} whileHover={{ x: 2 }} whileTap={{ scale: 0.97 }}
-          className="flex items-center gap-2 font-mono text-[10px] tracking-[0.15em] uppercase bg-amber-500 text-black px-5 py-2.5 hover:bg-amber-400 transition-colors">
+          className="flex items-center gap-2 font-mono text-[10px] tracking-[0.15em] uppercase bg-amber-500 text-black px-5 py-2.5 hover:bg-amber-400 transition-colors shrink-0">
           Try another <ArrowRight className="h-3.5 w-3.5" />
         </motion.button>
       </motion.div>

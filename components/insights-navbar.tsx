@@ -9,12 +9,14 @@ interface InsightsNavbarProps {
   backHref: string
   backLabel: string
   rightLabel?: string
+  showProgress?: boolean
 }
 
 export function InsightsNavbar({
   backHref,
   backLabel,
   rightLabel,
+  showProgress = true,
 }: InsightsNavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -61,18 +63,19 @@ export function InsightsNavbar({
         </div>
       </nav>
 
-      {/* Reading progress bar */}
-      <div className="h-[2px] w-full bg-transparent">
-        <div
-          className="h-full bg-foreground transition-[width] duration-100 ease-out"
-          style={{ width: `${progress}%` }}
-          role="progressbar"
-          aria-valuenow={Math.round(progress)}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label="Reading progress"
-        />
-      </div>
+      {showProgress && (
+        <div className="h-[2px] w-full bg-transparent">
+          <div
+            className="h-full bg-foreground transition-[width] duration-100 ease-out"
+            style={{ width: `${progress}%` }}
+            role="progressbar"
+            aria-valuenow={Math.round(progress)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Reading progress"
+          />
+        </div>
+      )}
     </header>
   )
 }

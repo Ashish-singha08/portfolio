@@ -53,7 +53,7 @@ export function ProblemGallery({ problems, onSelect }: ProblemGalleryProps) {
             transition={{ duration: 0.5, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            className="group relative text-left border border-border bg-card/40 hover:border-amber-500/30 hover:bg-card/70 transition-all duration-300 p-6"
+            className="group relative text-left border border-border bg-card/40 hover:border-amber-500/30 hover:bg-card/70 transition-all duration-300 p-4 sm:p-6"
           >
             {/* Amber left accent on hover */}
             <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-amber-500 scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-center" />

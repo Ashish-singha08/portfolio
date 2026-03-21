@@ -71,11 +71,38 @@ export function SystemDesignStudio() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Progress bar */}
+      {/* Step breadcrumb */}
       {step !== "gallery" && selectedProblem && (
-        <div className="fixed top-14 left-0 right-0 z-40 h-px bg-border">
+        <div className="sticky top-16 left-0 right-0 z-40 flex items-center justify-center gap-2 sm:gap-4 md:gap-6 py-2 bg-background/95 backdrop-blur-sm border-b border-border/50 overflow-hidden px-4">
+          {[
+            { key: "brief", label: "Requirements", short: "Req" },
+            { key: "design", label: "Design", short: "Design" },
+            { key: "evaluation", label: "Evaluate", short: "Eval" },
+            { key: "reveal", label: "Reality", short: "Real" },
+          ].map((s, i) => {
+            const idx = STEP_ORDER.indexOf(s.key as Step)
+            const isDone = currentStepIndex > idx
+            const isCurrent = step === s.key
+            return (
+              <div key={s.key} className="flex items-center gap-1.5 sm:gap-2">
+                {i > 0 && <div className="w-3 sm:w-5 md:w-8 h-px bg-border" />}
+                <div className="flex items-center gap-1 sm:gap-1.5">
+                  <div className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
+                    isDone ? "bg-emerald-400" : isCurrent ? "bg-amber-500" : "bg-border"
+                  }`} />
+                  <span className={`font-mono text-[8px] sm:text-[9px] tracking-widest uppercase transition-colors duration-300 ${
+                    isCurrent ? "text-foreground" : isDone ? "text-muted-foreground/60" : "text-muted-foreground/30"
+                  }`}>
+                    <span className="hidden sm:inline">{s.label}</span>
+                    <span className="sm:hidden">{s.short}</span>
+                  </span>
+                </div>
+              </div>
+            )
+          })}
+          {/* Amber progress line at bottom of breadcrumb */}
           <motion.div
-            className="h-full bg-amber-500"
+            className="absolute bottom-0 left-0 h-px bg-amber-500"
             initial={{ width: 0 }}
             animate={{ width: `${(currentStepIndex / (STEP_ORDER.length - 1)) * 100}%` }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -83,39 +110,8 @@ export function SystemDesignStudio() {
         </div>
       )}
 
-      {/* Step breadcrumb */}
-      {step !== "gallery" && selectedProblem && (
-        <div className="fixed top-14 left-0 right-0 z-40 flex items-center justify-center gap-6 py-2 bg-background/95 backdrop-blur-sm border-b border-border/50">
-          {[
-            { key: "brief", label: "Requirements" },
-            { key: "design", label: "Design" },
-            { key: "evaluation", label: "Evaluate" },
-            { key: "reveal", label: "Reality" },
-          ].map((s, i) => {
-            const idx = STEP_ORDER.indexOf(s.key as Step)
-            const isDone = currentStepIndex > idx
-            const isCurrent = step === s.key
-            return (
-              <div key={s.key} className="flex items-center gap-2">
-                {i > 0 && <div className="w-8 h-px bg-border" />}
-                <div className="flex items-center gap-1.5">
-                  <div className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
-                    isDone ? "bg-emerald-400" : isCurrent ? "bg-amber-500" : "bg-border"
-                  }`} />
-                  <span className={`font-mono text-[9px] tracking-widest uppercase transition-colors duration-300 ${
-                    isCurrent ? "text-foreground" : isDone ? "text-muted-foreground/60" : "text-muted-foreground/30"
-                  }`}>
-                    {s.label}
-                  </span>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      )}
-
       {/* Content */}
-      <div className={step !== "gallery" ? "pt-8" : ""}>
+      <div>
         <AnimatePresence mode="wait">
           {step === "gallery" && (
             <motion.div key="gallery"
